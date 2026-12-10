@@ -7,17 +7,17 @@
 <meta name="claude:search" content="Personal portfolio website of a final-year computer science undergraduate focused on machine learning, deep learning and computer vision. Lists published conference papers on indoor environment prediction, two software projects, a skills stack and contact links. Resembles an academic researcher homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#12131a;--card:#f0f0f0;--inner:#e2e2e2;--ink:#1c1c1c;--muted:#555;--line:#d3d3d3;--navink:#dcdce4;--foot:#9a9cab;--bh:clamp(190px,27vw,300px);
+:root{--bg:#12131a;--card:#f0f0f0;--inner:#e2e2e2;--ink:#1c1c1c;--muted:#555;--line:#d3d3d3;--navink:#dcdce4;--foot:#9a9cab;--bh:clamp(200px,30vw,520px);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#09090d;--card:#1b1c24;--inner:#262732;--ink:#f0f0f0;--muted:#a3a5b0;--line:#33343f}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#09090d;--card:#1b1c24;--inner:#262732;--ink:#f0f0f0;--muted:#a3a5b0;--line:#33343f}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight","Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.1vw,21px)/1.6 "Inter Tight","Helvetica Neue",Arial,sans-serif}
 h1,h2,h3{font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;margin:0;font-weight:800;letter-spacing:-.04em;line-height:1}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid #8b6cff;outline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.wrap{max-width:none;margin:0;padding:0 clamp(12px,2.5vw,48px)}
 nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 12px;font-size:15px}
 nav a{color:var(--navink);text-decoration:none}
 nav a:hover{text-decoration:underline}
@@ -26,18 +26,18 @@ nav a:hover{text-decoration:underline}
 .band{position:absolute;top:0;left:0;right:0;height:var(--bh);overflow:hidden}
 .band{display:flex}.band img{width:50%;height:100%;flex:none;object-fit:cover;object-position:50% 22%;display:block;filter:grayscale(1) contrast(1.05)}.band img+img{object-position:50% 24%}
 .band::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.45))}
-.label{position:absolute;z-index:2;top:22px;right:28px;margin:0;color:#fff;font-size:clamp(.85rem,1.6vw,1.15rem);max-width:60%;text-align:right}
-h1{font-size:clamp(3rem,10.5vw,7.6rem);line-height:.92;letter-spacing:-.055em}
+.label{position:absolute;z-index:2;top:22px;right:28px;margin:0;color:#fff;font-size:clamp(.85rem,1.6vw,1.7rem);max-width:60%;text-align:right}
+h1{font-size:clamp(3rem,10.5vw,12rem);line-height:.92;letter-spacing:-.055em}
 .n1{position:absolute;z-index:2;left:4.5%;top:calc(var(--bh) - .9em);color:#fff}
 .n2{display:block;text-align:right;padding:22px 4.5% 0}
-.lower{padding:20px 4.5% 0;max-width:640px}
+.lower{padding:20px 4.5% 0;max-width:min(760px,60%)}
 .lede{color:var(--muted);margin:0 0 24px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink);font-size:15px}
 .btn.main{background:var(--ink);color:var(--card)}
 .btn.off{border-style:dashed;border-color:var(--line);color:var(--muted);cursor:not-allowed}
 section{padding:52px 4.5%}
-h2{font-size:clamp(2.4rem,7vw,5rem);margin-bottom:32px;letter-spacing:-.05em}
+h2{font-size:clamp(2.4rem,6vw,7rem);margin-bottom:32px;letter-spacing:-.05em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .about p{margin:0 0 16px;max-width:62ch}
 .goal{border-left:4px solid var(--ink);padding-left:16px;font-weight:600}
@@ -63,9 +63,28 @@ section#lab{padding:16px}
 .contact a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;overflow-wrap:anywhere}
 .contact a:hover{text-decoration:underline}
 .contact span{color:var(--muted)}
+.btn,.contact a,.tags li,nav a{position:relative;overflow:hidden;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active,.tags li:active{transform:scale(.95)}
+button.btn{font-family:inherit;cursor:pointer}
+.rip{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:currentColor;opacity:.3;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(14);opacity:0}}
+.ping{position:fixed;z-index:50;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #8b6cff;pointer-events:none;animation:ping .55s ease-out forwards}
+@keyframes ping{from{transform:scale(.3);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.mail{margin-top:48px;max-width:640px;display:grid;gap:14px}
+.mail h3{font-size:1.8rem}
+.mail p{margin:0;color:var(--muted)}
+.mail label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.mail input,.mail textarea{font:inherit;font-weight:400;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--inner);color:var(--ink)}
+.mail input:focus,.mail textarea:focus{outline:none;border-color:var(--ink)}
+.mail textarea{min-height:140px;resize:vertical}
+.mail button{justify-self:start}
+#mstat{min-height:1.6em}
 footer{padding:24px 12px 48px;color:var(--foot);font-size:14px}
-@media (max-width:760px){.two,.skills,.contact{grid-template-columns:1fr}.pub{grid-template-columns:1fr}.lab{padding:28px}section{padding:36px 22px}.label{top:16px;right:18px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (min-width:1100px){.skills{grid-template-columns:repeat(4,1fr)}.contact{grid-template-columns:repeat(3,1fr)}.mail{max-width:900px}}
+@media (max-width:760px){body{overflow-x:hidden}.two,.skills,.contact{grid-template-columns:1fr}.pub{grid-template-columns:1fr}.lab{padding:28px}section{padding:36px 22px}.label{top:16px;right:18px}.lower{max-width:none}.hero{padding-bottom:32px}h2{margin-bottom:24px}}
+@media (max-width:480px){nav{gap:10px 18px;font-size:14px;padding:16px 8px}.label{max-width:55%}.btn{padding:10px 18px}.btns{gap:8px}.proj{padding:22px}.pub h3{font-size:1.15rem}.mail button{justify-self:stretch}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rip,.ping{display:none}.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -151,8 +170,38 @@ footer{padding:24px 12px 48px;color:var(--foot);font-size:14px}
 <a href="https://www.researchgate.net/profile/Md-Al-Hossain-Mukib/research"><span>ResearchGate</span>Md Al Hossain Mukib</a>
 <a href="https://scholar.google.com/citations?user=p8k7WiEAAAAJ&amp;hl=en"><span>Google Scholar</span>Citations</a>
 </div>
+<form id="mailform" class="mail" novalidate>
+<h3>Write me an email</h3>
+<p>Fill this in and it opens in your email app, addressed to me, ready to send.</p>
+<label>Your name<input name="mn" autocomplete="name"></label>
+<label>Your email<input name="me" type="email" autocomplete="email"></label>
+<label>Subject<input name="ms"></label>
+<label>Message<textarea name="mm"></textarea></label>
+<button class="btn main" type="submit">Write the email</button>
+<p id="mstat" role="status"></p>
+</form>
 </section>
 <footer>© 2026 Md Al Hossain Mukib. Dhaka, Bangladesh.</footer>
 </div>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('pointerdown',function(e){
+if(rm)return;
+var p=document.createElement('span');p.className='ping';p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';document.body.appendChild(p);setTimeout(function(){p.remove()},600);
+var t=e.target.closest('.btn,.contact a,.tags li,nav a');
+if(t){var r=t.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';t.appendChild(s);setTimeout(function(){s.remove()},650)}
+});
+var f=document.getElementById('mailform');
+f.addEventListener('submit',function(e){
+e.preventDefault();
+var n=f.mn.value.trim(),em=f.me.value.trim(),m=f.mm.value.trim(),sub=f.ms.value.trim()||'Message from your portfolio',st=document.getElementById('mstat');
+if(!n||!m||!/^\S+@\S+\.\S+$/.test(em)){st.textContent='Please fill in your name, a valid email and your message.';return}
+var body=m+'\n\nFrom: '+n+' ('+em+')';
+location.href='mailto:mdalhossainmukib@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+st.textContent='Your email app should open with the message ready. Press send there to deliver it.';
+});
+})();
+</script>
 </body>
 </html>
